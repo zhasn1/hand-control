@@ -1,6 +1,9 @@
+import os
+import sys
+import time
+
 import cv2
 import mediapipe as mp
-import time
 
 import spotipy
 from spotipy.oauth2 import SpotifyOAuth
@@ -8,10 +11,15 @@ from spotipy.oauth2 import SpotifyOAuth
 
 
 
-# Spotify API credentials
-client_id = "c7f58264a04445819d84d74b17de3391"
-client_secret = "2018a8dfb08249e0ad3b6013c084097a"
-redirect_uri = "http://127.0.0.1:9090/callback"
+# Spotify API credentials, read from environment variables
+# (the same names spotipy uses: SPOTIPY_CLIENT_ID, SPOTIPY_CLIENT_SECRET, SPOTIPY_REDIRECT_URI)
+client_id = os.environ.get("SPOTIPY_CLIENT_ID")
+client_secret = os.environ.get("SPOTIPY_CLIENT_SECRET")
+redirect_uri = os.environ.get("SPOTIPY_REDIRECT_URI", "http://127.0.0.1:9090/callback")
+
+if not client_id or not client_secret:
+  sys.exit("Missing Spotify credentials: set SPOTIPY_CLIENT_ID and SPOTIPY_CLIENT_SECRET in your environment.")
+
 scope = "user-read-playback-state,user-modify-playback-state"
 
 # Initialize Spotify client

@@ -26,7 +26,13 @@ A computer vision application that allows you to control Spotify playback using 
 3. Set up Spotify API credentials:
    - Create an application on the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard/)
    - Set the redirect URI to `http://127.0.0.1:9090/callback`
-   - Replace the client_id and client_secret in the code with your own
+   - Export your app's credentials as environment variables (don't put them in the code):
+     ```
+     export SPOTIPY_CLIENT_ID="your-client-id"
+     export SPOTIPY_CLIENT_SECRET="your-client-secret"
+     # optional, defaults to http://127.0.0.1:9090/callback
+     export SPOTIPY_REDIRECT_URI="http://127.0.0.1:9090/callback"
+     ```
 
 ## Usage
 
